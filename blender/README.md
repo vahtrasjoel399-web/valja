@@ -26,3 +26,22 @@ Reduced motion loads only the assembled frame.
 The source scripts rebuild separate scenes; manual edits should be saved under
 another filename before rebuilding. Generated Blender files and raw renders stay
 local and are excluded from deployment. Older R7 scripts are retained for reference.
+
+## v2: `create_r8_v2.py` (current website frames)
+
+A rebuild of the R8 in centimetres from `reference/canon-r8/views.jpg` (132.5 × 86.1 × 70 mm),
+fitted with the RF 24-50mm F4.5-6.3 IS STM kit zoom. It includes 24 animated groups: body,
+viewfinder module, vari-angle screen, every top dial and button, the RF mount with its 12
+contacts, the sensor, the LP-E17 battery, the SD card, and the lens as separate rings and
+glass elements. The screen flips out during the "flip screen" caption and shows
+`assets/portfolio/01.jpg`. Cycles renders real refraction through the lens, and a shadow
+catcher grounds the camera on the page.
+
+    Blender -b --python blender/create_r8_v2.py -- build          # canon-r8-v2.blend only
+    Blender -b --python blender/create_r8_v2.py -- preview 0 40   # half-size review frames
+    Blender -b --python blender/create_r8_v2.py -- full           # 80 frames -> blender/r8v2-frames
+    R8_FRAMES=blender/r8v2-frames node scripts/convert-camera.cjs
+
+Each frame takes about 25 s on the Metal GPU. `R8_RESUME=1` skips frames that already exist,
+and `R8_CPU=1` forces CPU rendering. The camera re-frames automatically every frame, so a
+changed explode layout stays in shot.

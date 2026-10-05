@@ -13,4 +13,6 @@ blender/*.png
 blender/web-frames/
 blender/r8-web-frames/
 blender/r8-preview/
+blender/r8v2-frames/
+blender/r8v2-preview/
 reference/

@@ -20,6 +20,7 @@ http.createServer(async (req, res) => {
       return;
     }
     if (!['GET', 'HEAD'].includes(req.method)) { res.writeHead(405); res.end(); return; }
+    if (/^\/(et|en)$/.test(url.pathname)) url.pathname += '.html'; // same as cleanUrls on Vercel
     const file = path.resolve(root, '.' + decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname));
     if (!file.startsWith(root + path.sep)) { res.writeHead(404); res.end(); return; }
     const stat = await fs.promises.stat(file);

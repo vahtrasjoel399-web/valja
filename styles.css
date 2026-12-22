@@ -19,10 +19,6 @@ html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
     .hero-layout { justify-content: flex-end; text-align: right; }
     .hero-copy p { margin-left: auto; }
 
-    .hero-copy .reveal:nth-child(1) { transition-delay: .08s; }
-    .hero-copy .reveal:nth-child(2) { transition-delay: .18s; }
-    .hero-copy .reveal:nth-child(3) { transition-delay: .30s; }
-    .hero-copy .reveal:nth-child(4) { transition-delay: .42s; }
     .hero-scroll span:last-child { transform-origin: left; animation: scroll-line 2.1s ease-in-out infinite; }
     @keyframes scroll-line {
       0%, 100% { transform: scaleX(.35); opacity: .45; }
@@ -54,79 +50,15 @@ html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
       pointer-events: none;
       will-change: transform, opacity;
     }
-    .about-photo-placeholder {
-      position: relative;
-      display: flex;
-      aspect-ratio: 4 / 5;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      border: 1px solid rgba(138,111,96,.25);
-      border-radius: 1.5rem;
-      background:
-        radial-gradient(circle at 68% 22%, rgba(255,255,255,.9), transparent 28%),
-        linear-gradient(145deg, #eee7de 0%, #d8c9bc 52%, #bda99a 100%);
-      box-shadow: 0 35px 80px -44px rgba(39,35,31,.65);
-    }
-    .about-photo-placeholder::before {
-      content: '';
-      position: absolute;
-      inset: 12px;
-      border: 1px solid rgba(255,255,255,.48);
-      border-radius: 1.1rem;
-    }
-    .about-photo-placeholder::after {
-      content: '';
-      position: absolute;
-      width: 70%;
-      aspect-ratio: 1;
-      border-radius: 50%;
-      background: rgba(248,246,241,.28);
-      filter: blur(2px);
-    }
-    .about-photo-monogram {
-      position: relative;
-      z-index: 1;
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(4.5rem, 9vw, 8.5rem);
-      font-weight: 500;
-      line-height: .8;
-      letter-spacing: -.08em;
-      color: rgba(77,61,52,.72);
-      transform: translateX(-.05em);
-    }
-    .about-photo-line {
-      position: relative;
-      z-index: 1;
-      width: 42px;
-      height: 1px;
-      margin: 1.35rem 0 .9rem;
-      background: rgba(77,61,52,.38);
-    }
-    .about-photo-label {
-      position: relative;
-      z-index: 1;
-      max-width: 190px;
-      text-align: center;
-      font-size: 10px;
-      font-weight: 600;
-      line-height: 1.5;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-      color: rgba(77,61,52,.62);
-    }
+    #photographerPortrait img { display: block; width: 100%; height: auto; border-radius: 1.1rem; }
+    #about { top: calc(100% - 104vh); }
     @media (max-width: 639px) {
       #photographerPortrait {
         top: 9%;
         right: auto;
         left: 50%;
-        width: min(46vw, 190px);
+        width: min(64vw, 29vh);
       }
-      .about-photo-placeholder { border-radius: 1.1rem; }
-      .about-photo-monogram { font-size: 4.7rem; }
-      .about-photo-line { margin: 1rem 0 .65rem; }
-      .about-photo-label { max-width: 145px; font-size: 8px; }
     }
 
     /* True masonry via CSS columns */
@@ -245,8 +177,8 @@ html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
   #nav .nav-links {
     order: 3;
     width: 100%;
-    justify-content: center;
-    gap: 28px;
+    justify-content: space-between;
+    gap: 12px;
   }
   #nav #langSwitch button { padding-inline: 7px; }
 }
@@ -276,3 +208,13 @@ html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
   .admin-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .admin-heading { align-items: flex-start; flex-direction: column; }
 }
+
+/* Contact cards: the whole card is the link, so drop the icon before cutting the text. */
+@media (max-width: 479px) {
+  .contact-link { gap: 12px; }
+  .contact-link > span:first-child > span:first-child { display: none; }
+}
+@media (max-width: 359px) {
+  .contact-link > span:last-child { display: none; }
+}
+#nav .nav-links a { display: inline-block; padding-block: 8px; }

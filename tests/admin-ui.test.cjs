@@ -36,7 +36,7 @@ function browser(handler, lang = 'ru') {
   const get=id=>{if(!elements.has(id))elements.set(id,new Element(id));return elements.get(id);};
   const document={getElementById:get,body:{style:{}},activeElement:null};
   get('lightbox').classList.add('hidden'); get('adminModal').classList.add('hidden');
-  const context={ document, crypto: require('node:crypto').webcrypto, AbortController, setTimeout, clearTimeout,
+  const context={ document, location:{pathname:'/'}, navigator:{language:'ru'}, crypto: require('node:crypto').webcrypto, AbortController, setTimeout, clearTimeout,
     localStorage:{getItem:k=>local.get(k)??null,setItem:(k,v)=>local.set(k,v)},
     fetch: async (url, options) => {
       assert.equal(url,'/api/portfolio'); if(failNetwork)throw Error('network');
@@ -58,27 +58,27 @@ function browser(handler, lang = 'ru') {
 test('admin removes an existing site photo, a second browser sees removal, and undo restores it',async()=>{
   const server=sharedServer();const admin=browser(server.handler); const visitor=browser(server.handler);
   await admin.run('refreshPortfolio()');await admin.login();assert.equal(admin.count(),73);
-  await admin.del('assets/portfolio/04.jpg');assert.equal(admin.count(),72);
-  assert.ok(!admin.get('gallery').innerHTML.includes('assets/portfolio/04.jpg'));
-  await visitor.run('refreshPortfolio()');assert.ok(!visitor.get('gallery').innerHTML.includes('assets/portfolio/04.jpg'));
+  await admin.del('assets/portfolio/01.jpg');assert.equal(admin.count(),72);
+  assert.ok(!admin.get('gallery').innerHTML.includes('assets/portfolio/01.jpg'));
+  await visitor.run('refreshPortfolio()');assert.ok(!visitor.get('gallery').innerHTML.includes('assets/portfolio/01.jpg'));
   assert.ok(admin.get('adminStatus').textContent.includes('для всех'));
   await admin.get('adminUndo').click();assert.equal(admin.count(),73);
-  await visitor.run('refreshPortfolio()');assert.ok(visitor.get('gallery').innerHTML.includes('assets/portfolio/04.jpg'));
+  await visitor.run('refreshPortfolio()');assert.ok(visitor.get('gallery').innerHTML.includes('assets/portfolio/01.jpg'));
 });
 test('network failure keeps the photo and does not show successful deletion',async()=>{
   const app=browser(sharedServer().handler);await app.run('refreshPortfolio()');await app.login();app.networkFailure(true);
-  await app.del('assets/portfolio/04.jpg');assert.equal(app.count(),73);assert.ok(app.get('adminStatus').textContent.includes('не подтверждено'));
+  await app.del('assets/portfolio/01.jpg');assert.equal(app.count(),73);assert.ok(app.get('adminStatus').textContent.includes('не подтверждено'));
 });
 test('missing setup keeps the public gallery and explains why admin changes are unavailable',async()=>{
-  const app=browser(createHandler({env:{}}));await app.run('refreshPortfolio()');assert.ok(app.get('gallery').innerHTML.includes('assets/portfolio/04.jpg'));
+  const app=browser(createHandler({env:{}}));await app.run('refreshPortfolio()');assert.ok(app.get('gallery').innerHTML.includes('assets/portfolio/01.jpg'));
   await app.login();assert.ok(app.get('adminError').textContent.includes('Подключите базу'));
 });
 test('old local deletions are not silently published, and local uploads still support delete and undo',async()=>{
   const server=sharedServer();const app=browser(server.handler);
-  app.local.set('val_hidden_photos',JSON.stringify(['assets/portfolio/04.jpg']));
+  app.local.set('val_hidden_photos',JSON.stringify(['assets/portfolio/01.jpg']));
   app.local.set('val_admin_photos',JSON.stringify([{id:'a1',url:'data:image/png;base64,AAAA',cat:'family',r:'3/4',title:'<img src=x onerror=alert(1)>'}]));
   await app.run('refreshPortfolio()');await app.login();assert.equal(app.count(),74);
-  assert.ok(app.get('gallery').innerHTML.includes('assets/portfolio/04.jpg'));
+  assert.ok(app.get('gallery').innerHTML.includes('assets/portfolio/01.jpg'));
   assert.ok(app.get('adminList').innerHTML.includes('&lt;img'));
   await app.del('a1');assert.equal(app.count(),73);assert.deepEqual(await server.store.list(),[]);
   await app.get('adminUndo').click();assert.equal(app.count(),74);
@@ -87,4 +87,21 @@ test('all three languages render deletion labels and every DOM ID exists',async(
   for(const [lang,label] of [['ru','Удалить'],['et','Kustuta'],['en','Delete']]){const app=browser(sharedServer().handler,lang);await app.login();assert.ok(app.get('adminList').innerHTML.includes(label));}
   const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(ids.length,new Set(ids).size);
   for(const m of source.matchAll(/getElementById\('([^']+)'\)/g))assert.ok(ids.includes(m[1]),m[1]);
+});
+test('repeated files appear once and damaged ones are skipped, and About photo follows deletion of its original',async()=>{
+  const app=browser(sharedServer().handler);await app.run('refreshPortfolio()');
+  assert.equal(app.run('allItems.length'),68);assert.equal(app.get('aboutPhoto').src,'assets/about.webp');
+  await app.login();await app.del('assets/portfolio/18.webp');
+  assert.equal(app.run('allItems.length'),68,'the second copy takes its place');
+  await app.del('assets/portfolio/73.webp');assert.equal(app.get('aboutPhoto').src,'assets/portfolio/71.webp');
+});
+test('every portfolio photo has a preview, and the build makes translated pages',()=>{
+  for(const f of fs.readdirSync('assets/portfolio'))assert.ok(fs.existsSync('assets/thumbs/'+f.replace(/\.\w+$/,'.webp')),f);
+  require('../scripts/build-static.cjs');
+  for(const [lang,word] of [['et','Pildistamine ja hinnad'],['en','Sessions and prices']]){
+    const page=fs.readFileSync(`public/${lang}.html`,'utf8');
+    assert.ok(page.includes(`<html lang="${lang}"`));assert.ok(page.includes(word));
+    assert.ok(page.includes(`rel="canonical" href="https://www.valentinashestero.ee/${lang}"`));
+    assert.doesNotMatch(page.slice(page.indexOf('<main')>0?page.indexOf('<main'):page.indexOf('id="hero"'),page.indexOf('PRIVACY MODAL')).replace(/<!--[\s\S]*?-->|(?:alt|aria-label)="[^"]*"/g,'').replace(/rig-cap hidden[\s\S]*?rig-cap absolute/,''),/[а-яё]/i);
+  }
 });

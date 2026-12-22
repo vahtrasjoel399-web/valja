@@ -4,32 +4,32 @@
     /* ---------- Gallery data ---------- */
     let CATS = { portrait: 'Портрет', couple: 'Пары', wedding: 'Свадьба', family: 'Семья', featured: 'Избранное' };
     const items = [
-      { url: 'assets/portfolio/04.jpg', cat: 'family', r: '3/2', title: 'Мирослава с семьёй' },
       { url: 'assets/portfolio/01.jpg', cat: 'portrait', r: '3/2', title: 'Анна в одуванчиках' },
       { url: 'assets/portfolio/66.webp', cat: 'featured', r: '2/3', title: 'Анна в вечернем свете' },
       { url: 'assets/portfolio/32.webp', cat: 'couple', r: '2/3', title: 'Алекс и Алеся — вместе' },
-      { url: 'assets/portfolio/18.webp', cat: 'portrait', r: '2/3', title: 'Алиса — портрет' },
+      { url: 'assets/portfolio/18.webp', same: 18, cat: 'portrait', r: '2/3', title: 'Алиса — портрет' },
       { url: 'assets/portfolio/71.webp', cat: 'featured', r: '2/3', title: 'Прикосновение' },
       { url: 'assets/portfolio/38.webp', cat: 'wedding', r: '2/3', title: 'Николай и Анастасия — поцелуй' },
       { url: 'assets/portfolio/05.jpg', cat: 'portrait', r: '3/2', title: 'Алиса на закате' },
-      { url: 'assets/portfolio/68.webp', cat: 'featured', r: '2/3', title: 'Эвелина у мельницы' },
+      { url: 'assets/portfolio/68.webp', same: 22, cat: 'featured', r: '2/3', title: 'Эвелина у мельницы' },
       { url: 'assets/portfolio/43.webp', cat: 'family', r: '2/3', title: 'Семья Мирославы' },
       { url: 'assets/portfolio/19.webp', cat: 'portrait', r: '2/3', title: 'Анна — солнечный вечер' },
       { url: 'assets/portfolio/73.webp', cat: 'featured', r: '2/3', title: 'Маленький фотограф' },
       { url: 'assets/portfolio/35.webp', cat: 'couple', r: '2/3', title: 'Кристиян и Лиза — близко' },
       { url: 'assets/portfolio/09.jpg', cat: 'portrait', r: '3/2', title: 'Эвелина' },
       { url: 'assets/portfolio/41.webp', cat: 'wedding', r: '2/3', title: 'Сергей и Мария — прогулка' },
-      { url: 'assets/portfolio/20.webp', cat: 'portrait', r: '2/3', title: 'Анна в воде' },
+      { url: 'assets/portfolio/20.webp', same: 20, cat: 'portrait', r: '2/3', title: 'Анна в воде' },
       { url: 'assets/portfolio/46.webp', cat: 'family', r: '2/3', title: 'Анна и Дамир — прогулка' },
       { url: 'assets/portfolio/11.jpg', cat: 'portrait', r: '2/3', title: 'Анна у моря' },
-      { url: 'assets/portfolio/67.webp', cat: 'featured', r: '2/3', title: 'Алиса в сумерках' },
+      { url: 'assets/portfolio/04.jpg', cat: 'family', r: '3/2', title: 'Мирослава с семьёй' },
+      { url: 'assets/portfolio/67.webp', same: 18, cat: 'featured', r: '2/3', title: 'Алиса в сумерках' },
       { url: 'assets/portfolio/17.webp', cat: 'couple', r: '2/3', title: 'Алекс и Алеся — взгляд' },
-      { url: 'assets/portfolio/22.webp', cat: 'portrait', r: '2/3', title: 'Эвелина у мельницы' },
+      { url: 'assets/portfolio/22.webp', same: 22, cat: 'portrait', r: '2/3', title: 'Эвелина у мельницы' },
       { url: 'assets/portfolio/03.jpg', cat: 'wedding', r: '2/3', title: 'Начало свадебного дня' },
       { url: 'assets/portfolio/12.jpg', cat: 'portrait', r: '2/3', title: 'Стефания' },
       { url: 'assets/portfolio/50.webp', cat: 'family', r: '3/2', title: 'Папа с малышом' },
       { url: 'assets/portfolio/72.webp', cat: 'featured', r: '2/3', title: 'Перед праздником' },
-      { url: 'assets/portfolio/28.webp', cat: 'portrait', r: '2/3', title: 'В ожидании' },
+      { url: 'assets/portfolio/28.webp', same: 28, cat: 'portrait', r: '2/3', title: 'В ожидании' },
       { url: 'assets/portfolio/02.jpg', cat: 'couple', r: '3/2', title: 'Кристиян и Лиза' },
       { url: 'assets/portfolio/14.jpg', cat: 'portrait', r: '2/3', title: 'Материнство' },
       { url: 'assets/portfolio/06.jpg', cat: 'wedding', r: '2/3', title: 'Сергей и Мария' },
@@ -52,13 +52,14 @@
       { url: 'assets/portfolio/24.webp', cat: 'couple', r: '2/3', title: 'Кристиян и Лиза — у воды' },
       { url: 'assets/portfolio/44.webp', cat: 'family', r: '2/3', title: 'Праздник Мирославы' },
       { url: 'assets/portfolio/13.jpg', cat: 'family', r: '3/2', title: 'Семья Захаровых' },
-      { url: 'assets/portfolio/15.jpg', cat: 'family', r: '3/2', title: 'Первые дни вместе' },
+      // The file is cut off (grey from the middle down). Replace it with the original, then remove `broken`.
+      { url: 'assets/portfolio/15.jpg', broken: true, cat: 'family', r: '3/2', title: 'Первые дни вместе' },
       { url: 'assets/portfolio/16.jpg', cat: 'family', r: '2/3', title: 'Таня и Вова' },
       { url: 'assets/portfolio/21.webp', cat: 'family', r: '2/3', title: 'Зимняя прогулка' },
       { url: 'assets/portfolio/25.webp', cat: 'family', r: '2/3', title: 'Поцелуй для малышки' },
       { url: 'assets/portfolio/29.webp', cat: 'family', r: '2/3', title: 'Таня с малышом' },
       { url: 'assets/portfolio/30.webp', cat: 'family', r: '2/3', title: 'Новорождённый дома' },
-      { url: 'assets/portfolio/70.webp', cat: 'featured', r: '2/3', title: 'Тихое ожидание' },
+      { url: 'assets/portfolio/70.webp', same: 28, cat: 'featured', r: '2/3', title: 'Тихое ожидание' },
       { url: 'assets/portfolio/31.webp', cat: 'family', r: '2/3', title: 'Семья у моря' },
       { url: 'assets/portfolio/45.webp', cat: 'family', r: '2/3', title: 'Мирослава с мамой' },
       { url: 'assets/portfolio/47.webp', cat: 'family', r: '2/3', title: 'Анна и Дамир — игра' },
@@ -75,15 +76,21 @@
       { url: 'assets/portfolio/61.webp', cat: 'family', r: '2/3', title: 'Мама с новорождённым' },
       { url: 'assets/portfolio/63.webp', cat: 'family', r: '2/3', title: 'Семья Захаровых — вместе' },
       { url: 'assets/portfolio/64.webp', cat: 'family', r: '3/2', title: 'Прогулка у моря' },
-      { url: 'assets/portfolio/69.webp', cat: 'featured', r: '2/3', title: 'У кромки воды' },
+      { url: 'assets/portfolio/69.webp', same: 20, cat: 'featured', r: '2/3', title: 'У кромки воды' },
       { url: 'assets/portfolio/65.webp', cat: 'family', r: '2/3', title: 'Семейный вечер' },
     ];
 
     const gallery = document.getElementById('gallery');
     const loadMore = document.getElementById('loadMore');
     const ALL_PAGE_SIZE = 12;
-    const sizeOf = r => (r === '1/1' ? [700, 700] : r === '4/5' ? [700, 875] : [700, 933]);
     const srcOf = it => it.url;
+    // 800px previews for site photos; local uploads are data URLs and stay as they are.
+    const thumbOf = it => it.url.replace(/^assets\/portfolio\/(\d+)\.\w+$/, 'assets/thumbs/$1.webp');
+    // Four photos exist under two file names: show each once. Skip damaged files. All stay in the admin panel.
+    const publicPhotos = list => {
+      const seen = new Set();
+      return list.filter(it => !it.broken && (!it.same || (!seen.has(it.same) && seen.add(it.same))));
+    };
 
     // Existing portfolio photos use shared server state; local uploads remain previews.
     const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char =>
@@ -131,7 +138,12 @@
     let allItems = [];
     let activeFilter = 'all';
     let visibleAllCount = ALL_PAGE_SIZE;
-    function rebuild() { allItems = loadVisiblePhotos(); applyFilter(); }
+    function rebuild() {
+      allItems = publicPhotos(loadVisiblePhotos());
+      // The About picture is a crop of photo 73, so it must go when that photo is deleted.
+      document.getElementById('aboutPhoto').src = hiddenPhotos.includes('assets/portfolio/73.webp') ? 'assets/portfolio/71.webp' : 'assets/about.webp';
+      applyFilter();
+    }
     function applyFilter() {
       if (!galleryReady) { render([]); loadMore.classList.add('hidden'); return; }
       const filtered = activeFilter === 'all' ? allItems : allItems.filter(it => it.cat === activeFilter);
@@ -143,7 +155,7 @@
     function render(list) {
       gallery.innerHTML = list.map((it, i) => `
         <figure class="ph-card gallery-enter group relative overflow-hidden rounded-sm bg-sand cursor-pointer" style="--card-delay:${Math.min(i, 9) * 45}ms" data-index="${i}" tabindex="0" role="button" aria-label="Открыть фото: ${escapeHtml(it.title)}">
-          <img src="${escapeHtml(srcOf(it, ...sizeOf(it.r)))}" alt="${escapeHtml(it.title)} — ${CATS[it.cat]}" loading="${i < 3 ? 'eager' : 'lazy'}" fetchpriority="${i < 3 ? 'high' : 'low'}" decoding="async" class="ph-img w-full object-cover" style="aspect-ratio:${it.r}" />
+          <img src="${escapeHtml(thumbOf(it))}"${it.id ? '' : ` srcset="${thumbOf(it)} 800w, ${srcOf(it)} 1200w" sizes="(min-width: 1024px) 390px, (min-width: 640px) 46vw, 88vw"`} alt="${escapeHtml(it.title)} — ${CATS[it.cat]}" loading="${i < 3 ? 'eager' : 'lazy'}" fetchpriority="${i < 3 ? 'high' : 'low'}" decoding="async" class="ph-img w-full object-cover" style="aspect-ratio:${it.r}" />
           <div class="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
           <figcaption class="absolute bottom-0 inset-x-0 p-4 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
             <span class="block text-[11px] uppercase tracking-widest text-white/70">${CATS[it.cat]}</span>
@@ -227,6 +239,17 @@
     document.getElementById('lbNext').addEventListener('click', () => show(idx + 1));
     document.getElementById('lbPrev').addEventListener('click', () => show(idx - 1));
     lb.addEventListener('click', e => { if (e.target === lb) close(); });
+    let touchX = null, touchY = 0;
+    lb.addEventListener('touchstart', e => {
+      touchX = e.touches.length === 1 ? e.touches[0].clientX : null;
+      touchY = e.touches[0].clientY;
+    }, { passive: true });
+    lb.addEventListener('touchend', e => {
+      if (touchX === null || e.touches.length) return;
+      const dx = e.changedTouches[0].clientX - touchX, dy = e.changedTouches[0].clientY - touchY;
+      touchX = null;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) show(idx + (dx < 0 ? 1 : -1));
+    }, { passive: true });
     document.addEventListener('keydown', e => {
       if (lb.classList.contains('hidden')) return;
       if (e.key === 'Escape') close();
@@ -311,7 +334,9 @@
     ============================================================ */
     const I18N = {
       ru: {
-        __doc: 'Valentina Šestero — фотограф',
+        __doc: 'Valentina Šestero — фотограф | Портреты, свадьбы и семейные истории',
+        __desc: 'Valentina Šestero — фотограф в Эстонии. Портреты, съёмки для пар и семей, свадебная фотография. Посмотрите работы и напишите, чтобы выбрать дату.',
+        about_photo_alt: 'Малышка у окна рассматривает объективы фотографа',
         __cats: { portrait: 'Портрет', couple: 'Пары', wedding: 'Свадьба', family: 'Семья', featured: 'Избранное' },
         nav_portfolio: 'Портфолио', nav_about: 'Обо мне', nav_prices: 'Цены',
         nav_book: 'Связаться', nav_book_full: 'Связаться', menu_open: 'Открыть меню',
@@ -325,9 +350,9 @@
         rig_eyebrow1: 'Чем я снимаю', rig_title1: 'Моя камера',
         rig_sub1: 'Листайте вниз, чтобы рассмотреть её поближе.',
         rig_sub3: 'На неё я снимаю портреты, семьи и свадьбы.', rig_cta: 'Смотреть фотографии',
-        about_eyebrow: 'Обо мне', about_title: 'Привет,<br />я Валентина', about_photo_placeholder: 'Здесь будет портрет Валентины',
+        about_eyebrow: 'Обо мне', about_title: 'Привет,<br />я Валентина',
         about_p1: 'Я фотографирую людей: по одному, вдвоём, всей семьёй. Снимаю свадьбы и обычные встречи, когда просто хочется новых фотографий.',
-        about_p2: 'Если перед камерой неловко — это нормально. Сначала познакомимся и немного поговорим. На съёмке я подскажу, как встать, куда посмотреть и чем занять руки.',
+        about_p2: 'Если перед камерой неловко, это нормально. Сначала познакомимся и немного поговорим. На съёмке я подскажу, как встать, куда посмотреть и чем занять руки.',
         about_f1: 'Естественный свет', about_f2: 'Аккуратная ретушь', about_f3: 'Помогу с позированием', about_f4: 'Готовые фото за 7–14 дней',
         about_cta: 'Связаться со мной', about_badge_hi: 'Привет', about_badge_txt: 'Я Валентина — и я люблю живые фотографии.',
         prices_eyebrow: 'Услуги и цены', prices_title: 'Съёмки и цены',
@@ -383,7 +408,9 @@
         gallery_retry: 'Повторить'
       },
       et: {
-        __doc: 'Valentina Šestero — fotograaf',
+        __doc: 'Valentina Šestero — fotograaf | Portreed, pulmad ja perefotod',
+        __desc: 'Valentina Šestero on fotograaf Eestis. Portreed, paaride ja perede pildistamine, pulmafotod. Vaadake töid ja kirjutage, et leida sobiv aeg.',
+        about_photo_alt: 'Väike tüdruk vaatab akna juures fotograafi objektiive',
         __cats: { portrait: 'Portree', couple: 'Paar', wedding: 'Pulm', family: 'Pere', featured: 'Valik' },
         nav_portfolio: 'Portfoolio', nav_about: 'Minust', nav_prices: 'Hinnad',
         nav_book: 'Võta ühendust', nav_book_full: 'Võta ühendust', menu_open: 'Ava menüü',
@@ -397,7 +424,7 @@
         rig_eyebrow1: 'Millega ma pildistan', rig_title1: 'Minu kaamera',
         rig_sub1: 'Kerige alla, et seda lähemalt vaadata.',
         rig_sub3: 'Sellega pildistan portreesid, peresid ja pulmi.', rig_cta: 'Vaata fotosid',
-        about_eyebrow: 'Minust', about_title: 'Tere,<br />olen Valentina', about_photo_placeholder: 'Siia tuleb Valentina portree',
+        about_eyebrow: 'Minust', about_title: 'Tere,<br />olen Valentina',
         about_p1: 'Pildistan inimesi nii üksi, kahekesi kui ka kogu perega. Pildistan pulmi, aga ka siis, kui soovite lihtsalt uusi fotosid.',
         about_p2: 'Kaamera ees võib alguses veidi ebamugav olla. Tutvume ja räägime enne natuke. Pildistades annan nõu, kuidas seista, kuhu vaadata ja mida kätega teha.',
         about_f1: 'Loomulik valgus', about_f2: 'Õrn retušš', about_f3: 'Rahulik juhendamine', about_f4: 'Fotod 7–14 päevaga',
@@ -416,7 +443,7 @@
         prices_note_studio: 'Stuudio rent ei sisaldu pildistamise hinnas.',
         prices_note_events: 'Plaanite üritust? Kirjutage mulle ja räägime pildistamisest.',
         prices_note_gift: 'Soovite kinkida pildistamise? Küsige minult kinkekaarti.',
-        contact_eyebrow: 'Kontakt', contact_title: 'Lepime kokku<br /><em class="font-normal italic">pildistamise?</em>',
+        contact_eyebrow: 'Kontakt', contact_title: 'Lepime aja<br /><em class="font-normal italic">kokku?</em>',
         contact_sub: 'Kirjutage, keda soovite pildistada ja millal teile sobiks. Lepime kokku koha ja üksikasjad. Võite ka helistada.',
         contact_reply: 'Vastan tavaliselt ühe päeva jooksul.', contact_phone_label: 'Telefon', contact_phone_action: 'Helista',
         contact_instagram_label: 'Instagram', contact_instagram_action: 'Kirjuta',
@@ -455,7 +482,9 @@
         gallery_retry: 'Proovi uuesti'
       },
       en: {
-        __doc: 'Valentina Šestero — photographer',
+        __doc: 'Valentina Šestero — photographer | Portraits, weddings and families',
+        __desc: 'Valentina Šestero is a photographer in Estonia. Portraits, couples, families and weddings. See the photos and get in touch to choose a date.',
+        about_photo_alt: 'A little girl by the window looking at the photographer’s lenses',
         __cats: { portrait: 'Portrait', couple: 'Couple', wedding: 'Wedding', family: 'Family', featured: 'Featured' },
         nav_portfolio: 'Portfolio', nav_about: 'About', nav_prices: 'Pricing',
         nav_book: 'Get in touch', nav_book_full: 'Get in touch', menu_open: 'Open menu',
@@ -469,7 +498,7 @@
         rig_eyebrow1: 'What I shoot with', rig_title1: 'My camera',
         rig_sub1: 'Scroll down for a closer look.',
         rig_sub3: 'I use it for portraits, family sessions and weddings.', rig_cta: 'View photographs',
-        about_eyebrow: 'About me', about_title: 'Hi,<br />I’m Valentina', about_photo_placeholder: 'Valentina’s portrait will appear here',
+        about_eyebrow: 'About me', about_title: 'Hi,<br />I’m Valentina',
         about_p1: 'I photograph people on their own, with a partner or with the whole family. Sometimes it is a wedding; sometimes you just want some new photos.',
         about_p2: 'It is normal to feel awkward in front of a camera. We will get to know each other first. During the session, I will help with where to stand, where to look and what to do with your hands.',
         about_f1: 'Natural light', about_f2: 'Gentle retouching', about_f3: 'Calm, clear guidance', about_f4: 'Delivered in 7–14 days',
@@ -528,13 +557,18 @@
       }
     };
 
-    let currentLang = localStorage.getItem('val_lang') || 'ru';
+    // /et and /en are separate pages for search engines. On the main page: saved choice,
+    // then Estonian for Estonian browsers, otherwise Russian.
+    const pathLang = (location.pathname.match(/^\/(et|en)(?:\.html)?\/?$/) || [])[1];
+    let currentLang = pathLang || localStorage.getItem('val_lang') ||
+      (/^et\b/i.test(navigator.language || '') ? 'et' : 'ru');
 
     function applyLang(lang) {
       const dict = I18N[lang] || I18N.ru;
       currentLang = I18N[lang] ? lang : 'ru';
       document.documentElement.lang = currentLang;
       document.title = dict.__doc;
+      document.querySelector('meta[name="description"]').content = dict.__desc;
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const v = dict[el.getAttribute('data-i18n')];
         if (v != null) el.textContent = v;
@@ -546,6 +580,10 @@
       document.querySelectorAll('[data-i18n-ph]').forEach(el => {
         const v = dict[el.getAttribute('data-i18n-ph')];
         if (v != null) el.placeholder = v;
+      });
+      document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+        const v = dict[el.getAttribute('data-i18n-alt')];
+        if (v != null) el.alt = v;
       });
       document.querySelectorAll('[data-i18n-aria]').forEach(el => {
         const v = dict[el.getAttribute('data-i18n-aria')];
@@ -563,7 +601,10 @@
     }
 
     document.querySelectorAll('.lang-btn').forEach(b => {
-      b.addEventListener('click', () => applyLang(b.dataset.lang));
+      b.addEventListener('click', () => {
+        applyLang(b.dataset.lang);
+        history.replaceState(null, '', currentLang === 'ru' ? '/' : '/' + currentLang);
+      });
     });
     applyLang(currentLang);
 
@@ -635,7 +676,7 @@
       adminEmpty.style.display = photos.length ? 'none' : '';
       adminList.innerHTML = photos.map(p => `
         <article class="admin-photo">
-          <img src="${escapeHtml(p.url)}" alt="${escapeHtml(p.title)}" loading="lazy" />
+          <img src="${escapeHtml(thumbOf(p))}" alt="${escapeHtml(p.title)}" loading="lazy" />
           <div class="admin-photo-info">
             <p class="admin-photo-title" title="${escapeHtml(p.title)}">${escapeHtml(p.title)}</p>
             <p class="admin-photo-category">${escapeHtml(CATS[p.cat])} · ${adminText(p.id ? 'admin_local_photo' : 'admin_site_photo')}</p>

@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Valentina Šestero — фотограф | Портреты, свадьбы и семейные истории</title>
   <meta name="description" content="Valentina Šestero — фотограф в Эстонии. Портреты, съёмки для пар и семей, свадебная фотография. Посмотрите работы и напишите, чтобы выбрать дату." />
+  <link rel="canonical" href="https://www.valentinashestero.ee/" />
+  <link rel="alternate" hreflang="ru" href="https://www.valentinashestero.ee/" />
+  <link rel="alternate" hreflang="et" href="https://www.valentinashestero.ee/et" />
+  <link rel="alternate" hreflang="en" href="https://www.valentinashestero.ee/en" />
+  <link rel="alternate" hreflang="x-default" href="https://www.valentinashestero.ee/" />
   <meta name="theme-color" content="#F8F6F1" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
 
@@ -13,7 +18,26 @@
   <meta property="og:title" content="Valentina Šestero — фотограф" />
   <meta property="og:description" content="Портреты, пары, семьи и свадьбы. Фотографии и цены на съёмку." />
   <meta property="og:locale" content="ru_RU" />
-  <meta property="og:image" content="assets/hero.webp" />
+  <meta property="og:url" content="https://www.valentinashestero.ee/" />
+  <meta property="og:image" content="https://www.valentinashestero.ee/assets/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Valentina Šestero",
+    "url": "https://www.valentinashestero.ee/",
+    "image": "https://www.valentinashestero.ee/assets/og.jpg",
+    "telephone": "+37258084019",
+    "priceRange": "€75–€110",
+    "areaServed": { "@type": "Country", "name": "Estonia" },
+    "knowsLanguage": ["ru", "et", "en"],
+    "sameAs": ["https://www.instagram.com/valjashestero.ph/"]
+  }
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -40,6 +64,7 @@
           <li><a href="#portfolio" class="hover:text-ink transition-colors cursor-pointer" data-i18n="nav_portfolio">Портфолио</a></li>
           <li><a href="#about"     class="hover:text-ink transition-colors cursor-pointer" data-i18n="nav_about">Обо&nbsp;мне</a></li>
           <li><a href="#prices"    class="hover:text-ink transition-colors cursor-pointer" data-i18n="nav_prices">Цены</a></li>
+          <li class="md:hidden"><a href="#contact" class="text-accentDeep font-semibold cursor-pointer" data-i18n="contact_eyebrow">Контакты</a></li>
         </ul>
 
         <div class="flex items-center gap-3">
@@ -72,10 +97,10 @@
 
     <div class="hero-layout relative z-10 mx-auto flex max-w-7xl w-full px-6 lg:px-10 pb-14 lg:pb-20">
       <div class="hero-copy max-w-2xl">
-      <h1 class="reveal font-serif text-white md:text-ink text-[clamp(3.3rem,7vw,6.6rem)] leading-[0.94] tracking-tightest" data-i18n-html="hero_title">
+      <h1 class="font-serif text-white md:text-ink text-[clamp(3.3rem,7vw,6.6rem)] leading-[0.94] tracking-tightest" data-i18n-html="hero_title">
         Вы, ваши близкие<br />и <em class="italic font-normal">любимые моменты</em>
       </h1>
-      <p class="reveal mt-6 max-w-lg text-white/90 md:text-soft text-base lg:text-lg leading-relaxed" data-i18n="hero_sub">
+      <p class="mt-6 max-w-lg text-white/90 md:text-soft text-base lg:text-lg leading-relaxed" data-i18n="hero_sub">
         Снимаю портреты, пары, семьи и свадьбы. Если вы впервые на съёмке, подскажу, куда встать и что делать перед камерой.
       </p>
       </div>
@@ -113,22 +138,15 @@
   </section>
 
   <!-- ============ CAMERA RIG (scroll assembly) ============ -->
-  <section id="rig" class="relative bg-bg h-[300vh] sm:h-[420vh]" aria-label="Сборка камеры Canon EOS R8">
+  <section id="rig" class="relative bg-bg h-[240vh] sm:h-[320vh]" aria-label="Сборка камеры Canon EOS R8">
     <!-- nav anchor: lands at the final phase where the About block is shown -->
-    <div id="about" class="absolute left-0 top-[70%] h-px w-px" aria-hidden="true"></div>
+    <div id="about" class="absolute left-0 h-px w-px" aria-hidden="true"></div>
     <div class="rig-pin sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center">
-      <!-- ambient light -->
-      <div class="pointer-events-none absolute inset-0" style="background:radial-gradient(62% 60% at 44% 44%,#FFFFFF 0%,#F4F4F1 58%,#FFFFFF 100%)"></div>
-
       <canvas id="rigCanvas" class="relative z-10 block max-w-full" role="img" aria-label="Трёхмерная камера Canon EOS R8: сборка объектива при прокрутке"></canvas>
 
-      <!-- Temporary portrait slot. Replace this inner placeholder with the photographer's image later. -->
+      <!-- A photo from Valentina's own work stands here until she sends a portrait. -->
       <figure id="photographerPortrait" aria-hidden="true">
-        <div class="about-photo-placeholder">
-          <span class="about-photo-monogram" aria-hidden="true">VŠ</span>
-          <span class="about-photo-line" aria-hidden="true"></span>
-          <span class="about-photo-label" data-i18n="about_photo_placeholder">Здесь будет портрет Валентины</span>
-        </div>
+        <img id="aboutPhoto" src="assets/about.webp" width="880" height="1100" loading="lazy" decoding="async" alt="Малышка у окна рассматривает объективы фотографа" data-i18n-alt="about_photo_alt" />
       </figure>
 
       <!-- Caption: intro -->
@@ -164,7 +182,7 @@
             <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl xl:text-6xl tracking-tightest leading-[1.07]" data-i18n-html="about_title">Привет,<br />я Валентина</h2>
             <div class="mt-4 lg:mt-5 space-y-3 text-soft font-light leading-relaxed text-sm lg:text-base xl:text-[17px] max-w-md lg:max-w-lg xl:max-w-xl">
               <p data-i18n="about_p1">Я фотографирую людей: по одному, вдвоём, всей семьёй. Снимаю свадьбы и обычные встречи, когда просто хочется новых фотографий.</p>
-              <p class="hidden sm:block" data-i18n="about_p2">Если перед камерой неловко — это нормально. Сначала познакомимся и немного поговорим. На съёмке я подскажу, как встать, куда посмотреть и чем занять руки.</p>
+              <p class="hidden sm:block" data-i18n="about_p2">Если перед камерой неловко, это нормально. Сначала познакомимся и немного поговорим. На съёмке я подскажу, как встать, куда посмотреть и чем занять руки.</p>
             </div>
 
             <ul class="mt-5 lg:mt-6 hidden sm:grid grid-cols-2 gap-x-5 lg:gap-x-8 gap-y-2.5 max-w-sm lg:max-w-md">
@@ -362,7 +380,7 @@
             <h2 class="reveal mt-5 max-w-xl font-serif text-5xl leading-[.98] tracking-tightest sm:text-6xl" data-i18n-html="contact_title">Договоримся<br /><em class="font-normal italic">о съёмке?</em></h2>
           </div>
 
-          <div class="flex flex-col justify-center gap-4 border-t border-line bg-bg/60 p-6 sm:p-10 lg:border-l lg:border-t-0 lg:p-12">
+          <div class="flex min-w-0 flex-col justify-center gap-4 border-t border-line bg-bg/60 p-4 sm:p-10 lg:border-l lg:border-t-0 lg:p-12">
             <a href="tel:+37258084019" class="contact-link reveal group flex items-center justify-between gap-5 rounded-[1.25rem] border border-line bg-surface p-5 transition-all hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-[0_18px_45px_-32px_rgba(39,35,31,.55)]">
               <span class="flex min-w-0 items-center gap-4">
                 <span class="flex h-12 w-12 flex-none items-center justify-center rounded-full bg-sand text-accent transition-colors group-hover:bg-beige">

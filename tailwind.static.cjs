@@ -11,7 +11,7 @@ module.exports = {
             surface:    '#FCFBF8',
             ink:        '#27231F',
             soft:       '#625D56',
-            faint:      '#817A71',
+            faint:      '#706960',
             beige:      '#E9E4DC',
             sand:       '#F1EDE6',
             rose:       '#C9B8AA',
